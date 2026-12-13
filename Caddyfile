@@ -1,0 +1,14 @@
+{
+	email gang_coder@163.com
+}
+https://tv.coder.fashion {
+	encode zstd gzip
+
+	reverse_proxy libretv:8080 {
+		header_up Host {host}
+		header_up X-Real-IP {client_ip}
+		header_up X-Forwarded-For {client_ip}
+		header_up X-Forwarded-Host {host}
+		header_up X-Forwarded-Proto {scheme}
+	}
+}
